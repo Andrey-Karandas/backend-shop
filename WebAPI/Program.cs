@@ -1,6 +1,15 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.FileProviders;
-using WebAPI.Data;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using Validators;
+using WebAPI.Core;
+using WebAPI.Core.IServices;
+using WebAPI.DataAccess;
+using WebAPI.DataAccess.Repository;
+using WebAPI.DataAccess.Repository.IRepository;
+using WebAPI.Models;
 
 namespace WebAPI
 {
@@ -12,7 +21,43 @@ namespace WebAPI
 
             // Add services to the container.
 
-            builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                options.UseNpgsql(
+                    builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            string jwtKey = builder.Configuration["Jwt:Key"]
+                ?? throw new InvalidOperationException("JWT key не налаштований.");
+
+            string jwtIssuer = builder.Configuration["Jwt:Issuer"]
+                ?? throw new InvalidOperationException("JWT issuer не налаштований.");
+
+            string jwtAudience = builder.Configuration["Jwt:Audience"]
+                ?? throw new InvalidOperationException("JWT audience не налаштований.");
+
+            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuerSigningKey = true,
+                        IssuerSigningKey = new SymmetricSecurityKey(
+                            Encoding.UTF8.GetBytes(jwtKey)),
+                        ValidateIssuer = true,
+                        ValidIssuer = jwtIssuer,
+                        ValidateAudience = true,
+                        ValidAudience = jwtAudience,
+                        ValidateLifetime = true,
+                        ClockSkew = TimeSpan.Zero
+                    };
+                });
+
+            builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<IProductRepository, ProductRepository>();
+            builder.Services.AddScoped<ICustomerService, CustomerService>();
+            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+            builder.Services.AddScoped<IAuthService, AuthService>();
+            builder.Services.AddScoped<CustomerValidator>();
+            builder.Services.AddScoped<IPasswordHasher<Customer>, PasswordHasher<Customer>>();
 
             builder.Services.AddCors(options =>
             {
@@ -30,13 +75,6 @@ namespace WebAPI
 
             var app = builder.Build();
 
-
-            app.UseStaticFiles(new StaticFileOptions
-            {
-                FileProvider = new PhysicalFileProvider(@"C:\Other\Проекти\images"),
-                RequestPath = "/images"
-            });
-
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
@@ -48,6 +86,7 @@ namespace WebAPI
 
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
 
