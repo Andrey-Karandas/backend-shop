@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
-using WebAPI.Models;
+using WebAPI.Models.Entities;
 
 namespace WebAPI.DataAccess
 {

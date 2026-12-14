@@ -1,10 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using WebAPI.DataAccess.Repository.IRepository;
-using WebAPI.Models;
+using WebAPI.Models.DTOs.Products;
 
 namespace WebAPI.DataAccess.Repository
 {
@@ -17,9 +14,19 @@ namespace WebAPI.DataAccess.Repository
             _context = context;
         }
 
-        public IEnumerable<Product> GetAll()
+        public IEnumerable<ProductResponse> GetAll()
         {
-            return _context.Products.ToList();
+            return _context.Products
+                .Select(p => new ProductResponse
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Price = p.Price,
+                    UnitInStock = p.UnitInStock,
+                    ImageUrl = p.ImageUrl,
+                    Discount = p.Discount
+                })
+                .ToList();
         }
     }
 }

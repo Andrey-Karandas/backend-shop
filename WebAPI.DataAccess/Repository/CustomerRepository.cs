@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using WebAPI.DataAccess.Repository.IRepository;
-using WebAPI.Models;
+using WebAPI.Models.Entities;
 
 namespace WebAPI.DataAccess.Repository
 {

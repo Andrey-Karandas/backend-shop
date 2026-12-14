@@ -1,6 +1,7 @@
-﻿using WebAPI.Core.IServices;
+﻿using System.Collections.Generic;
+using WebAPI.Core.IServices;
 using WebAPI.DataAccess.Repository.IRepository;
-using WebAPI.Models;
+using WebAPI.Models.DTOs.Products;
 
 namespace WebAPI.Core
 {
@@ -12,7 +13,8 @@ namespace WebAPI.Core
         {
             _productRepository = productRepository;
         }
-        public IEnumerable<Product> GetAllProduct()
+
+        public IEnumerable<ProductResponse> GetAllProduct()
         {
             return _productRepository.GetAll();
         }

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using WebAPI.Data;
-using WebAPI.Models;
+using WebAPI.Core.IServices;
+using WebAPI.Models.DTOs.Products;
 
 namespace WebAPI.Controllers;
 
@@ -8,26 +8,24 @@ namespace WebAPI.Controllers;
 [Route("api/[controller]")]
 public class ProductsController : ControllerBase
 {
-    private readonly AppDbContext _context;
+    private readonly IProductService _productService;
 
-    public ProductsController(AppDbContext context)
+    public ProductsController(IProductService productService)
     {
-        _context = context;
+        _productService = productService;
     }
 
     [HttpGet]
-    public ActionResult<IEnumerable<Product>> GetAll()
+    public ActionResult<IEnumerable<ProductResponse>> GetAll()
     {
-        return _context.Products.Select(p => new Product
-        {
-            Id = p.Id,
-            Name = p.Name,
-            Price = p.Price,
-            UnitInStock = p.UnitInStock,
-            ImageUrl = $"{Request.Scheme}://{Request.Host}{Request.PathBase}{p.ImageUrl}",
-            Discount = p.Discount
-        }).ToList();
-    }
+        var products = _productService.GetAllProduct().ToList();
 
+        foreach (var product in products)
+        {
+            product.ImageUrl = $"{Request.Scheme}://{Request.Host}{Request.PathBase}{product.ImageUrl}";
+        }
+
+        return Ok(products);
+    }
 }
 

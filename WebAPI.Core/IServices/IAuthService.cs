@@ -1,4 +1,5 @@
-using WebAPI.Models;
+using WebAPI.Models.DTOs.Auth;
+using WebAPI.Models.Entities;
 
 namespace WebAPI.Core.IServices
 {
