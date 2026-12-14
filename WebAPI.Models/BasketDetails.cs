@@ -1,7 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace WebAPI.Models
 {
+    [PrimaryKey(nameof(BasketId), nameof(ProductId))]
     [Table("basket_details")]
     public class BasketDetails
     {

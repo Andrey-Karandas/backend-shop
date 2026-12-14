@@ -58,6 +58,9 @@ namespace WebAPI
             builder.Services.AddScoped<IAuthService, AuthService>();
             builder.Services.AddScoped<CustomerValidator>();
             builder.Services.AddScoped<IPasswordHasher<Customer>, PasswordHasher<Customer>>();
+            builder.Services.AddScoped<IBasketService, BasketService>();
+            builder.Services.AddScoped<IBasketRepository, BasketRepository>();
+            builder.Services.AddScoped<ITokenService, TokenService>();
 
             builder.Services.AddCors(options =>
             {
