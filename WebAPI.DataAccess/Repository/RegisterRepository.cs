@@ -1,18 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using WebAPI.DataAccess.Repository.IRepository;
 using WebAPI.Models.Entities;
 
 namespace WebAPI.DataAccess.Repository
 {
-    public class CustomerRepository : ICustomerRepository
+    public class RegisterRepository : IRegisterRepository
     {
         private readonly AppDbContext _context;
 
-        public CustomerRepository(AppDbContext context)
+        public RegisterRepository(AppDbContext context)
         {
             _context = context;
         }

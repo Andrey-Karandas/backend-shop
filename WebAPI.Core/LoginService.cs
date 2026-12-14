@@ -5,18 +5,19 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using WebAPI.Core.IServices;
 using WebAPI.DataAccess.Repository.IRepository;
-using WebAPI.Models;
+using WebAPI.Models.Entities;
+using WebAPI.Models.DTOs.Auth;
 
 namespace WebAPI.Core
 {
-    public class AuthService : IAuthService
+    public class LoginService : ILoginService
     {
-        private readonly ICustomerRepository _customerRepository;
+        private readonly ILoginRepository _loginRepository;
         private readonly ITokenService _tokenService;
 
-        public AuthService(ICustomerRepository customerRepository, ITokenService tokenService)
+        public LoginService(ILoginRepository loginRepository, ITokenService tokenService)
         {
-            _customerRepository = customerRepository;
+            _loginRepository = loginRepository;
             _tokenService = tokenService;
         }
 
@@ -30,7 +31,7 @@ namespace WebAPI.Core
                 throw new UnauthorizedAccessException("Invalid email or password.");
             }
 
-            Customer? customer = _customerRepository.GetCustomerByEmail(loginRequest.Email);
+            Customer customer = _loginRepository.GetCustomerByEmail(loginRequest.Email);
 
             if (customer is null ||
                 !string.Equals(customer.Password, loginRequest.Password, StringComparison.Ordinal))

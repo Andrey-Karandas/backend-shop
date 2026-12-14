@@ -4,7 +4,7 @@ using System.Text;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using WebAPI.Core.IServices;
-using WebAPI.Models;
+using WebAPI.Models.Entities;
 
 namespace WebAPI.Core
 {

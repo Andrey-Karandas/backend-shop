@@ -1,5 +1,5 @@
 using WebAPI.DataAccess.Repository.IRepository;
-using WebAPI.Models;
+using WebAPI.Models.Entities;
 
 namespace WebAPI.DataAccess.Repository
 {

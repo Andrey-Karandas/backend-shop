@@ -1,8 +1,8 @@
-﻿using WebAPI.Models.Entities;
+using WebAPI.Models.Entities;
 
 namespace WebAPI.DataAccess.Repository.IRepository
 {
-    public interface ICustomerRepository
+    public interface IRegisterRepository
     {
         void AddCustomer(Customer customer);
 

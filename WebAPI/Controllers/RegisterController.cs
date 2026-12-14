@@ -1,19 +1,19 @@
-п»їusing Exceptions;
+using Exceptions;
 using Microsoft.AspNetCore.Mvc;
 using WebAPI.Core.IServices;
-using WebAPI.Models;
+using WebAPI.Models.Entities;
 
 namespace WebAPI.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class CustomersController : ControllerBase
+    public class RegisterController : ControllerBase
     {
-        private readonly ICustomerService _customerService;
+        private readonly IRegisterService _registerService;
 
-        public CustomersController(ICustomerService customerService)
+        public RegisterController(IRegisterService registerService)
         {
-            _customerService = customerService;
+            _registerService = registerService;
         }
 
         [HttpPost]
@@ -21,9 +21,9 @@ namespace WebAPI.Controllers
         {
             try
             {
-                _customerService.CreateCustomer(customer);
+                _registerService.CreateCustomer(customer);
 
-                return StatusCode(201, new { message = "Р’Рё СѓСЃРїС–С€РЅРѕ Р·Р°СЂРµС”СЃС‚СЂСѓРІР°Р»РёСЃСЏ" });
+                return StatusCode(201, new { message = "Ви успішно зареєструвалися" });
             }
             catch (ValidationException ex)
             {

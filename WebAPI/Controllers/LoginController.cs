@@ -1,26 +1,26 @@
 using Microsoft.AspNetCore.Mvc;
 using WebAPI.Core.IServices;
-using WebAPI.Models;
+using WebAPI.Models.DTOs.Auth;
 
 namespace WebAPI.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class AuthController : ControllerBase
+    public class LoginController : ControllerBase
     {
-        private readonly IAuthService _authService;
+        private readonly ILoginService _loginService;
 
-        public AuthController(IAuthService authService)
+        public LoginController(ILoginService loginService)
         {
-            _authService = authService;
+            _loginService = loginService;
         }
 
-        [HttpPost("login")]
+        [HttpPost]
         public ActionResult<LoginResponse> Login(LoginRequest loginRequest)
         {
             try
             {
-                return Ok(_authService.Login(loginRequest));
+                return Ok(_loginService.Login(loginRequest));
             }
             catch (UnauthorizedAccessException ex)
             {

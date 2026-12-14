@@ -9,7 +9,7 @@ using WebAPI.Core.IServices;
 using WebAPI.DataAccess;
 using WebAPI.DataAccess.Repository;
 using WebAPI.DataAccess.Repository.IRepository;
-using WebAPI.Models;
+using WebAPI.Models.Entities;
 
 namespace WebAPI
 {
@@ -51,16 +51,18 @@ namespace WebAPI
                     };
                 });
 
+            builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
-            builder.Services.AddScoped<ICustomerService, CustomerService>();
-            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
-            builder.Services.AddScoped<IAuthService, AuthService>();
             builder.Services.AddScoped<CustomerValidator>();
-            builder.Services.AddScoped<IPasswordHasher<Customer>, PasswordHasher<Customer>>();
+            //builder.Services.AddScoped<IPasswordHasher<Customer>, PasswordHasher<Customer>>();
             builder.Services.AddScoped<IBasketService, BasketService>();
             builder.Services.AddScoped<IBasketRepository, BasketRepository>();
-            builder.Services.AddScoped<ITokenService, TokenService>();
+            builder.Services.AddScoped<ILoginService, LoginService>();
+            builder.Services.AddScoped<ILoginRepository, LoginRepository>();
+            builder.Services.AddScoped<IRegisterService, RegisterService>();
+            builder.Services.AddScoped<IRegisterRepository, RegisterRepository>();
+
 
             builder.Services.AddCors(options =>
             {

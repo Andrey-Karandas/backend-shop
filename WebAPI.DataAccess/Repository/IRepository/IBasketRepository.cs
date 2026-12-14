@@ -1,4 +1,4 @@
-using WebAPI.Models;
+using WebAPI.Models.Entities;
 
 namespace WebAPI.DataAccess.Repository.IRepository
 {

@@ -1,9 +1,8 @@
 using WebAPI.Models.DTOs.Auth;
-using WebAPI.Models.Entities;
 
 namespace WebAPI.Core.IServices
 {
-    public interface IAuthService
+    public interface ILoginService
     {
         LoginResponse Login(LoginRequest loginRequest);
     }

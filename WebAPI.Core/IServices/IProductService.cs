@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
-using WebAPI.Models.DTOs.Products;
+using WebAPI.Models.Entities;
 
 namespace WebAPI.Core.IServices
 {
     public interface IProductService
     {
-        IEnumerable<ProductResponse> GetAllProduct();
+        IEnumerable<Product> GetAllProduct();
     }
 }

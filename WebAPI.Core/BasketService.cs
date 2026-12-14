@@ -1,6 +1,6 @@
 using WebAPI.Core.IServices;
 using WebAPI.DataAccess.Repository.IRepository;
-using WebAPI.Models;
+using WebAPI.Models.Entities;
 
 namespace WebAPI.Core
 {
