@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using WebAPI.Core.IServices;
-using WebAPI.Models.DTOs.Products;
+using WebAPI.DataAccess;
+using WebAPI.Models;
 
 namespace WebAPI.Controllers;
 
@@ -18,12 +19,16 @@ public class ProductsController : ControllerBase
     [HttpGet]
     public ActionResult<IEnumerable<ProductResponse>> GetAll()
     {
-        var products = _productService.GetAllProduct().ToList();
-
-        foreach (var product in products)
-        {
-            product.ImageUrl = $"{Request.Scheme}://{Request.Host}{Request.PathBase}{product.ImageUrl}";
-        }
+        return _productService.GetAllProduct().ToList();
+    }
+            ImageUrl = $"{Request.Scheme}://{Request.Host}{Request.PathBase}{p.ImageUrl}",
+            Discount = p.Discount
+        }).ToList();
+    }
+            ImageUrl = $"{Request.Scheme}://{Request.Host}{Request.PathBase}{p.ImageUrl}",
+            Discount = p.Discount
+        }).ToList();
+    }
 
         return Ok(products);
     }
