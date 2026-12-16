@@ -11,5 +11,7 @@ namespace WebAPI.DataAccess.Repository.IRepository
         bool BasketDetailsExists(int basketId, int productId);
 
         void AddBasketDetails(BasketDetails basketDetails);
+
+        IEnumerable<Product> GetProductsByCustomerId(int customerId);
     }
 }

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using WebAPI.Core.IServices;
+using WebAPI.Models.Entities;
 
 namespace WebAPI.Controllers
 {
@@ -15,6 +16,19 @@ namespace WebAPI.Controllers
         public BasketController(IBasketService basketService)
         {
             _basketService = basketService;
+        }
+
+        [HttpGet]
+        public ActionResult<IEnumerable<Product>> GetProducts()
+        {
+            string? value = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(value, out int customerId))
+            {
+                return Unauthorized();
+            }
+
+            return Ok(_basketService.GetProductsInBasket(customerId));
         }
 
         [HttpPost]

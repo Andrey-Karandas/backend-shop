@@ -15,7 +15,7 @@ namespace WebAPI.Core
 
         public void AddProductToBasket(int customerId, int productId)
         {
-            Basket? basket = _basketRepository.GetBasketByCustomerId(customerId);
+            Basket basket = _basketRepository.GetBasketByCustomerId(customerId);
 
             if (basket is null)
             {
@@ -36,6 +36,11 @@ namespace WebAPI.Core
                 ProductId = productId,
                 Quantity = 1
             });
+        }
+
+        public IEnumerable<Product> GetProductsInBasket(int customerId)
+        {
+            return _basketRepository.GetProductsByCustomerId(customerId);
         }
     }
 }

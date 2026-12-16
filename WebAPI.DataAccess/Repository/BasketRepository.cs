@@ -34,5 +34,20 @@ namespace WebAPI.DataAccess.Repository
             _context.BasketDetails.Add(basketDetails);
             _context.SaveChanges();
         }
+
+        public IEnumerable<Product> GetProductsByCustomerId(int customerId)
+        {
+            return _context.Baskets
+                .Where(b => b.CustomerId == customerId)
+                .Join(_context.BasketDetails,
+                    b => b.BasketId,
+                    d => d.BasketId,
+                    (b, d) => d)
+                .Join(_context.Products,
+                    d => d.ProductId,
+                    p => p.Id,
+                    (d, p) => p)
+                .ToList();
+        }
     }
 }
